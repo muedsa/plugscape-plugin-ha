@@ -20,7 +20,7 @@ pnpm install
 pnpm run typecheck
 pnpm test
 pnpm run build      # 生成 dist/main.js
-pnpm run package    # 生成 dist/plugscape-plugin-ha-1.0.0.zip
+pnpm run package    # 生成 dist/plugscape-plugin-ha-1.0.1.zip
 ```
 
 `@plugscape/sdk` 与 `@plugscape/testing` 固定为 `3.6.0`，来自 GitHub Packages。项目 `.npmrc` 声明了 `@muedsa` 的 registry；首次安装需要具有 `read:packages` 权限的 `GITHUB_TOKEN`：
@@ -90,7 +90,7 @@ scripts/
 ## 安装
 
 1. 构建并打包：`pnpm run package`。
-2. 在 Plugscape 打开「插件源 → 安装插件」，选择 `dist/plugscape-plugin-ha-1.0.0.zip`；安装后在插件列表里显示为「HA视频源」。
+2. 在 Plugscape 打开「插件源 → 安装插件」，选择 `dist/plugscape-plugin-ha-1.0.1.zip`；安装后在插件列表里显示为「HA视频源」。
 3. 启用插件后可「进入」查看插件首页。
 
 同一插件 ID 安装更高版本即可更新，收藏和观看记录会保留。
