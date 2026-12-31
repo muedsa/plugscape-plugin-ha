@@ -324,6 +324,80 @@ export const DETAIL_META_TITLE_HTML = page(
   </div>`,
 );
 
+/** 当前详情页：播放源使用 data-src 延迟加载，相关推荐改为横向卡片。 */
+export const DETAIL_LAZY_HTML = page(
+  "示例作品丙 - 示例站点",
+  `<div id="player-div-wrapper">
+    <video id="player" poster="${CDN}/700h.jpg" preload="none">
+      <source data-src="https://media.example/700-480p.mp4?secure=low" type="video/mp4" size="480">
+      <source data-src="https://media.example/700-1080p.mp4?secure=high" type="video/mp4" size="1080">
+      <source data-src="https://media.example/700-720p.mp4?secure=mid" type="video/mp4" size="720">
+    </video>
+    <h3 id="shareBtn-title">示例作品丙 第三话</h3>
+    <div class="video-details-wrapper">
+      <div class="video-description-panel">
+        <div class="hidden-xs">观看次数：1万次</div>
+        <div class="video-caption-text">示例作品丙的简介。</div>
+      </div>
+    </div>
+    <a id="video-artist-name">作者丙</a>
+    <div class="video-details-wrapper video-tags-wrapper">
+      <div class="single-video-tag"><a href="${SITE_URL}/search?query=tag-c"><span>#</span>&nbsp;标签丙&nbsp;<span>(3)</span></a></div>
+      <div class="single-video-tag" data-toggle="modal"><a>收藏</a></div>
+      <div class="single-video-tag"><a href="${SITE_URL}/search?query=tag-d">#标签丁&nbsp;(1)</a></div>
+    </div>
+  </div>
+  <div id="related-tabcontent">
+    <div class="desktop-grid-item">
+      <div class="video-item-container">
+        <div class="horizontal-card">
+          <a href="${SITE_URL}/watch?v=8001" class="video-link">
+            <div class="thumb-container"><img class="main-thumb" src="${COVER}/8001.jpg"></div>
+            <div class="title">新版相关作品甲</div>
+          </a>
+          <div class="subtitle"><a>作者甲</a><span class="subtitle-time">&nbsp;• 1年前</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="desktop-grid-item">
+      <div class="video-item-container">
+        <div class="horizontal-card">
+          <a href="https://ads.example/click" class="video-link">
+            <div class="thumb-container"><img class="main-thumb" src="https://img.example/ad.jpg"></div>
+            <div class="title">赞助内容</div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hidden-md hidden-lg">
+      <div class="related-watch-wrap">
+        <div class="playlist-item-row" data-href="${SITE_URL}/watch?v=8001">
+          <div class="playlist-video-card video-item-container">
+            <div class="video-thumb-container horizontal-card"><div class="thumb-container">
+              <a href="${SITE_URL}/watch?v=8001"><img class="main-thumb" data-src="${COVER}/8001.jpg"></a>
+            </div></div>
+            <div class="video-info-container">
+              <h4 class="video-title"><a href="${SITE_URL}/watch?v=8001">新版相关作品甲</a></h4>
+              <div class="video-meta-data"><div class="meta-author">作者甲</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="playlist-item-row" data-href="${SITE_URL}/watch?v=8002">
+          <div class="playlist-video-card video-item-container">
+            <div class="video-thumb-container horizontal-card"><div class="thumb-container">
+              <a href="${SITE_URL}/watch?v=8002"><img class="main-thumb" data-src="${COVER}/8002.jpg"></a>
+            </div></div>
+            <div class="video-info-container">
+              <h4 class="video-title"><a href="${SITE_URL}/watch?v=8002">新版相关作品乙</a></h4>
+              <div class="video-meta-data"><div class="meta-author">作者乙</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`,
+);
+
 export const DETAIL_SCRIPT_HTML = page(
   "示例站点",
   `<div id="player-div-wrapper">

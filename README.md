@@ -7,13 +7,13 @@
 - **插件首页**：解析站点首页 12 个栏目，横向与竖向卡片自动选择 16:9 或 9:16 封面。
 - **搜索**：按关键词搜索，支持站点分页（`hasMore`），参与 Plugscape 聚合搜索。
 - **筛选目录**：类型与 7 组标签，按页码游标翻页；选项值使用站点的 `data-value`。
-- **详情**：页面主标题、作者、简介、标签、16:9 背景图与封面、一集正片，以及「相关影片」推荐列表。主标题取 `#shareBtn-title`，缺失时用 `og:title` 兜底。
-- **取流**：从 `<source size>` 选择最高画质，兼容 `<video src>` 与旧页面的 `const source = '...'`；返回 MP4/HLS 类型，并附带站点 Referer 与 Chrome UA。
+- **详情**：页面主标题、作者、简介、标签、16:9 背景图与封面、一集正片，以及「相关影片」推荐列表（新版横向卡片，兼容旧版竖向结构）。主标题取 `#shareBtn-title`，缺失时用 `og:title` 兜底。
+- **取流**：从 `<source size>` 选择最高画质，兼容 `src`/`data-src` 延迟加载、`<video src>` 与旧页面的 `const source = '...'`；返回 MP4/HLS 类型，并附带站点 Referer 与 Chrome UA。
 - **诊断日志**：初始化、首页/搜索/目录/详情/取流都会写入宿主日志；URL 只记录 origin 和 path，搜索关键词与签名参数不会进入日志。
 
 ## 开发
 
-需要 Node.js 24+ 与 pnpm 12.25.1。
+需要 Node.js 24+ 与 pnpm 12.31.0。
 
 ```sh
 pnpm install
@@ -23,7 +23,7 @@ pnpm run build      # 生成 dist/main.js
 pnpm run package    # 生成 dist/plugscape-plugin-ha-1.0.0.zip
 ```
 
-`@plugscape/sdk` 与 `@plugscape/testing` 固定为 `3.2.0`，来自 GitHub Packages。项目 `.npmrc` 声明了 `@muedsa` 的 registry；首次安装需要具有 `read:packages` 权限的 `GITHUB_TOKEN`：
+`@plugscape/sdk` 与 `@plugscape/testing` 固定为 `3.6.0`，来自 GitHub Packages。项目 `.npmrc` 声明了 `@muedsa` 的 registry；首次安装需要具有 `read:packages` 权限的 `GITHUB_TOKEN`：
 
 ```ini
 # 用户级 ~/.npmrc

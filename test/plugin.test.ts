@@ -27,6 +27,7 @@ import {
   CATALOG_CONFIG_HTML,
   CATALOG_HTML,
   DETAIL_HTML,
+  DETAIL_LAZY_HTML,
   DETAIL_META_TITLE_HTML,
   DETAIL_NO_PLAYER_HTML,
   DETAIL_NO_SOURCE_HTML,
@@ -407,6 +408,46 @@ describe("详情与取流", () => {
       const detail = await host.call<MediaDetail>(source, "getDetail", ["44"]);
       assert.equal(detail.title, "Fallback Title");
       assert.equal(detail.description, "简介");
+    } finally {
+      host.restore();
+    }
+  });
+
+  test("getDetail 支持 data-src 播放源、横向相关推荐与带井号标签", async () => {
+    const watchUrl = `${WATCH_URL}?v=700`;
+    const host = createTestHost({
+      http: handler({ [watchUrl]: { text: DETAIL_LAZY_HTML } }),
+    });
+    try {
+      const detail = await host.call<MediaDetail>(source, "getDetail", ["700"]);
+      assert.equal(detail.id, "700");
+      assert.equal(detail.title, "示例作品丙 第三话");
+      assert.equal(detail.status, "作者丙");
+      assert.equal(detail.description, "示例作品丙的简介。");
+      assert.deepEqual(detail.tags, ["标签丙", "标签丁"]);
+      assert.equal(detail.cover?.url, "https://cdn.example/thumb/700h.jpg");
+
+      const episode = detail.playSources?.[0]?.episodes[0];
+      assert.equal(
+        episode?.extras?.streamUrl,
+        "https://media.example/700-1080p.mp4?secure=high",
+      );
+
+      assert.equal(detail.rows?.length, 1);
+      const row = detail.rows?.[0];
+      assert.equal(row?.layout, "wide");
+      assert.equal(row?.aspect, 16 / 9);
+      assert.deepEqual(
+        row?.items.map((item) => item.id),
+        ["8001", "8002"],
+      );
+      assert.equal(row?.items[0]?.title, "新版相关作品甲");
+      assert.equal(row?.items[0]?.subtitle, "作者甲 • 1年前");
+      assert.equal(
+        row?.items[0]?.cover?.url,
+        "https://img.example/cover/8001.jpg",
+      );
+      assert.equal(row?.items[0]?.cover?.aspect, 16 / 9);
     } finally {
       host.restore();
     }

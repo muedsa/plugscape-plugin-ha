@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { copyFile, mkdir, readFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { assertFullyDecoded, decodePlugin } from "./decode.mjs";
@@ -14,7 +14,7 @@ const BUNDLE = "dist/main.js";
  * `scripts/decode.mjs` 的 `onLoad` 会在这里把 `DECODE("...")` 换成明文。
  */
 async function bundle() {
-  await build({
+  const result = await build({
     entryPoints: ["src/index.ts"],
     bundle: true,
     platform: "browser",
@@ -24,15 +24,22 @@ async function bundle() {
     external: ["@plugscape/sdk"],
     legalComments: "none",
     outfile: BUNDLE,
+    // 由 Node 落盘，避免部分受限环境下 esbuild 子进程无法写输出文件。
+    write: false,
     plugins: [decodePlugin()],
   });
+  const output = result.outputFiles?.[0];
+  if (!output) {
+    throw new Error("构建未生成产物");
+  }
+  await mkdir("dist", { recursive: true });
+  await writeFile(BUNDLE, output.contents);
 
   // 漏替换会让插件在运行时报 `DECODE is not defined`，这里提前失败。
   assertFullyDecoded(await readFile(BUNDLE, "utf8"), BUNDLE);
 }
 
 await bundle();
-await mkdir("dist", { recursive: true });
 
 await Promise.all([
   copyFile("plugin.json", "dist/plugin.json"),

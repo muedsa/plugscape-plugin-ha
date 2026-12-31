@@ -108,9 +108,9 @@ export const DETAIL_QUERY = {
     },
     lists: {
       sources: {
-        select: "source[src]",
+        select: "source",
         fields: {
-          src: { read: "attr", attr: "src" },
+          src: { read: "attr", attr: ["src", "data-src"] },
           size: { read: "attr", attr: "size" },
         },
       },
@@ -144,14 +144,28 @@ export const DETAIL_QUERY = {
     fields: { text: { read: "text" } },
   },
   related: {
-    select: '#related-tabcontent a[href*="/watch?v="]',
+    select: "#related-tabcontent .video-item-container",
+    fields: {
+      href: { select: 'a[href*="/watch?v="]', read: "attr", attr: "href" },
+      title: { select: ".title, .video-title", read: "text" },
+      subtitle: { select: ".subtitle, .meta-author", read: "text" },
+      cover: {
+        select: "img.main-thumb, img",
+        read: "attr",
+        attr: ["src", "data-src"],
+      },
+    },
+  },
+  /** 旧版详情页的相关推荐结构，保留兼容。 */
+  legacyRelatedCards: {
+    select: '#related-tabcontent > a[href*="/watch?v="]',
     fields: {
       href: { read: "attr", attr: "href" },
       title: { select: ".home-rows-videos-title", read: "text" },
       cover: { select: "img", read: "attr", attr: ["src", "data-src"] },
     },
   },
-  /** 旧版详情页的相关推荐结构，保留兼容。 */
+  /** 旧版移动端相关推荐卡片，保留兼容。 */
   legacyRelated: {
     select: ".related-watch-wrap .card-mobile-panel",
     fields: {

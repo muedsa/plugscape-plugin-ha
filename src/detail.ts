@@ -10,6 +10,8 @@ import { logError, logInfo } from "./logger.ts";
 import {
   asRows,
   buildRow,
+  cardsFromRows,
+  type HorizontalCardRow,
   mergeCards,
   type TextRow,
   type VerticalCardRow,
@@ -83,7 +85,9 @@ function parseTags(rows: readonly TextRow[]): string[] {
   const tags: string[] = [];
   const seen = new Set<string>();
   for (const row of rows) {
-    const tag = stripTrailingCount(cleanText(row.text));
+    const tag = stripTrailingCount(
+      cleanText(row.text).replace(/^[#＃]+\s*/, ""),
+    );
     if (!tag || seen.has(tag)) continue;
     seen.add(tag);
     tags.push(tag);
@@ -94,12 +98,19 @@ function parseTags(rows: readonly TextRow[]): string[] {
 function relatedCards(data: {
   related?: unknown;
   legacyRelated?: unknown;
+  legacyRelatedCards?: unknown;
 }): MediaRow | null {
-  const modern = verticalCardsFromRows(asRows<VerticalCardRow>(data.related));
-  const legacy = verticalCardsFromRows(
+  const current = cardsFromRows(asRows<HorizontalCardRow>(data.related));
+  if (current.length > 0) {
+    return buildRow("detail-related", "相关影片", current, true);
+  }
+  const legacyCards = verticalCardsFromRows(
+    asRows<VerticalCardRow>(data.legacyRelatedCards),
+  );
+  const legacyMobile = verticalCardsFromRows(
     asRows<VerticalCardRow>(data.legacyRelated),
   );
-  const items = mergeCards(modern, legacy);
+  const items = mergeCards(legacyCards, legacyMobile);
   return buildRow("detail-related", "相关影片", items, false);
 }
 
